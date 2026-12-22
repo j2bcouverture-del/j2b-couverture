@@ -1,0 +1,17 @@
+name: J2B - Vérification manuelle add-j2b-global-header
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-layout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Vérifier sans réécrire
+        run: python3 j2b_layout_fix.py --check
